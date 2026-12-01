@@ -1,0 +1,37 @@
+img[data-partner-mark] {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+img[data-partner-mark="napa-warranty"] {
+  /* The gold ring lies within 202 source pixels of (208, 208).
+     Keep two extra pixels around it and retain the intrinsic layout box. */
+  clip-path: circle(48.23% at 49.17% 49.17%);
+  inline-size: min(100%, 11rem);
+}
+
+img[data-partner-mark="napa-autocare"] {
+  /* Alpha only. The light contour and counters come from the original image. */
+  mask: url("napa-autocare-mask.png") center / 100% 100% no-repeat;
+  inline-size: min(100%, 11rem);
+}
+
+.seal-row img[data-partner-mark="napa-warranty"] {
+  inline-size: min(100%, 10rem);
+}
+
+.seal-row img[data-partner-mark="napa-autocare"] {
+  inline-size: min(100%, 12rem);
+}
+
+@media (max-width: 56rem) {
+  .warranty-grid,
+  .svc-warranty-inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .warranty-grid img[data-partner-mark="napa-warranty"],
+  .svc-warranty-inner img[data-partner-mark="napa-warranty"] {
+    margin-inline: 0;
+  }
+}

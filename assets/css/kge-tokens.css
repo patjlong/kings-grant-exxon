@@ -1,0 +1,67 @@
+@font-face {
+  font-family: "Inter";
+  src: url("/kings-grant-exxon/assets/fonts/inter-f11d729bb0.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/kings-grant-exxon/assets/fonts/playfairdisplay-daeff530b7.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  --color-canvas: #0b0b0c;
+  --color-panel: #151516;
+  --color-raised: #1d1c1d;
+  --color-chrome: #101011;
+  --color-recessed: #080809;
+  --color-hover: #282628;
+  --color-heading: #fffaf3;
+  --color-text: #f0ece6;
+  --color-secondary: #dfd9d3;
+  --color-muted: #b9b3af;
+  --color-rule: #4a4748;
+  --color-control-rule: #8c8583;
+  --color-logo-backing: transparent;
+  --color-accent: #ff8394;
+  --color-red: #e31837;
+  --color-action: #b8112a;
+  --color-action-hover: #930c22;
+  --color-gold: #f2c94c;
+  --heading-face: linear-gradient(180deg,
+    #fff8eb 20%, #f9ebd5 53%, #edd8b9 54%, #d9b891 91%);
+  --heading-gold-face: linear-gradient(180deg,
+    #fff3c4 20%, #f8da8b 53%, #eeca70 54%, #dab160 91%);
+  --heading-edge: #654b33;
+  --photo-rim-light: #ad8958;
+  --photo-rim-side: #6e5438;
+  --photo-rim-dark: #30251d;
+  --photo-mount: #211a15;
+  --photo-shadow: 0 12px 24px -11px #000;
+  --control-lip: inset 0 1px rgb(255 227 180 / .20), inset 0 -2px rgb(0 0 0 / .30);
+  --control-pressed: inset 0 2px 3px rgb(0 0 0 / .42);
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-body: "Inter", Arial, sans-serif;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --gutter: clamp(1rem, 3vw, 2.5rem);
+  --shell: 82rem;
+  --measure: 68ch;
+  --section-pad: clamp(2.75rem, 5.3vw, 5.25rem);
+  --text-small: 0.875rem;
+  --text-lead: clamp(1.0625rem, 1.5vw, 1.25rem);
+  --text-title: clamp(2.125rem, 4vw, 4rem);
+  --text-section: clamp(1.75rem, 3vw, 2.875rem);
+  --rule: 1px solid var(--color-rule);
+}

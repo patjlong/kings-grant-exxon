@@ -1,0 +1,83 @@
+.kge-home-map {
+  max-inline-size: 23rem;
+  margin: 0 0 0.85rem;
+}
+
+.kge-home-map-frame {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  border-radius: 0.375rem;
+  background: #182522;
+}
+
+.kge-home-map-frame > img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.kge-home-map-frame:focus {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.kge-home-map-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font: 600 0.75rem/1.2 system-ui, sans-serif;
+}
+
+.kge-home-map-labels span {
+  position: absolute;
+  white-space: nowrap;
+}
+
+.kge-home-map-marker {
+  /* The marker center is the captured Google place coordinate. */
+  left: 50%;
+  top: 35%;
+  width: 1rem;
+  height: 1rem;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  border: 3px solid white;
+  border-radius: 50%;
+  background: #b32222;
+  box-shadow: 0 0 0 1px #161c1a;
+  z-index: 1;
+}
+
+.kge-home-map-marker > span,
+.kge-home-map-lynnhaven,
+.kge-home-map-kings-grant {
+  border-radius: 0.25rem;
+  padding: 0.16rem 0.32rem;
+  background: #182522;
+  color: white;
+}
+
+.kge-home-map-marker > span {
+  bottom: calc(100% + 0.3rem);
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.kge-home-map-lynnhaven {
+  left: 54%;
+  top: 73%;
+  transform: translate(-50%, -50%) rotate(27deg);
+}
+
+.kge-home-map-kings-grant {
+  left: 85%;
+  top: 26%;
+  transform: translate(-50%, -50%) rotate(76deg);
+}
+
+.kge-home-map figcaption {
+  margin-block-start: 0.3rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Local noindex preview

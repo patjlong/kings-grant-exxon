@@ -1,0 +1,193 @@
+#reviews:has(.home-reviews) {
+  border-block: var(--rule);
+  background: radial-gradient(ellipse at 48% 0%, #282119 0%, var(--color-canvas) 72%);
+}
+
+#reviews .home-reviews-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: .875rem 1.5rem;
+  margin-block-end: var(--space-5);
+}
+
+#reviews .reviews-header,
+#reviews .reviews-header h2,
+#reviews .home-reviews-actions > * {
+  margin: 0;
+}
+
+.home-reviews-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+#reviews .home-reviews-actions .btn {
+  min-block-size: 3.25rem;
+  padding-inline: clamp(.9rem, 2.2vw, 1.4rem);
+  border-radius: .3rem;
+  font-size: 1rem;
+  text-align: center;
+  white-space: normal;
+}
+
+.home-reviews {
+  --review-gap: clamp(.75rem, 1.35vw, 1.2rem);
+  --review-card-width: min(clamp(17rem, 28vw, 31rem), calc(100vw - 2 * var(--gutter)));
+}
+
+.home-reviews-tools {
+  display: flex;
+  justify-content: end;
+  margin-block-end: var(--space-3);
+}
+
+.home-reviews-tools[hidden] {
+  display: none;
+}
+
+#reviews .home-reviews-tools button {
+  border-radius: .3rem;
+  cursor: pointer;
+  white-space: normal;
+}
+
+.home-reviews-lanes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--review-gap);
+}
+
+.home-reviews:not([data-moving]) .home-reviews-lanes {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  inline-size: min(calc(100% - 2 * var(--gutter)), var(--shell));
+  margin-inline: auto;
+}
+
+.home-reviews:not([data-moving]) :is(.home-reviews-lane, .home-reviews-track, .home-reviews-group) {
+  display: contents;
+}
+
+.home-reviews[data-moving] .home-reviews-lane {
+  min-inline-size: 0;
+  overflow: clip;
+  padding-block: 3px;
+}
+
+.home-reviews[data-moving] :is(.home-reviews-track, .home-reviews-group) {
+  display: flex;
+  inline-size: max-content;
+}
+
+.home-reviews[data-moving] .home-reviews-group {
+  gap: var(--review-gap);
+  padding-inline-end: var(--review-gap);
+}
+
+.home-review {
+  --review-edge: #776046;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: .65rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: clamp(.95rem, 2vw, 1.5rem);
+  border: 1px solid #564737;
+  border-block-start-color: var(--review-edge);
+  border-radius: .55rem;
+  background: linear-gradient(145deg, #24201a, #171617 58%);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.home-review:focus-visible {
+  outline: 2px solid #f1d397;
+  outline-offset: -4px;
+}
+
+.home-reviews-lane:nth-child(2) .home-review {
+  --review-edge: #87524b;
+  border-inline-color: #503a36;
+  border-block-end-color: #503a36;
+  background: linear-gradient(145deg, #281d1c, #181617 58%);
+}
+
+.home-reviews[data-moving] .home-review {
+  flex: 0 0 var(--review-card-width);
+  inline-size: var(--review-card-width);
+  gap: .375rem;
+  padding: .75rem 1rem;
+}
+
+.home-review blockquote {
+  margin: 0;
+  color: var(--color-heading);
+  font-size: clamp(1rem, .92rem + .24vw, 1.1875rem);
+  line-height: 1.52;
+}
+
+.home-reviews[data-moving] .home-review-full-quote {
+  display: none;
+}
+
+.home-reviews[data-moving] .home-review-excerpt {
+  display: block;
+}
+
+.home-reviews[data-moving] .home-review blockquote {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.home-review-source {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  margin-block-start: auto;
+  color: #f1d397;
+  font-size: .875rem;
+  font-weight: 680;
+  line-height: 1.35;
+  text-decoration: underline #af895b;
+}
+
+.home-review:is(:hover, :focus-visible) .home-review-source {
+  color: var(--color-heading);
+}
+
+.home-review-arrow {
+  flex: none;
+}
+
+.home-review-stars {
+  color: var(--color-gold);
+  font-size: .875rem;
+  letter-spacing: .16em;
+}
+
+.neighbor-card[data-review-source] {
+  scroll-margin-block-start: 6rem;
+}
+
+.neighbor-card[data-review-source]:target {
+  border-block-start-color: var(--color-gold);
+  background: var(--color-panel);
+}
+
+@media (max-width: 34rem) {
+  .home-reviews-actions {
+    display: grid;
+    inline-size: 100%;
+  }
+
+  .home-reviews-actions .btn {
+    inline-size: 100%;
+  }
+
+  .home-reviews-tools {
+    justify-content: start;
+  }
+}
