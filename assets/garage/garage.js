@@ -11,6 +11,7 @@
   const cloudB = frame.querySelector('[data-cloud="b"]');
   const pine = frame.querySelector("[data-pine]");
   const clamp = x => Math.max(0, Math.min(1, x));
+  const closedEpsilon = .0001;
   const read = key => {
     if (demo) return null;
     try { return sessionStorage.getItem("kg-garage-" + key); }
@@ -41,7 +42,7 @@
         return;
       }
       node.removeAttribute("visibility");
-      if (open < .0001) {
+      if (open < closedEpsilon) {
         node.removeAttribute("transform");
         return;
       }
@@ -135,6 +136,13 @@
   }
   function sync() {
     if (active()) {
+      // With no visible lift yet, a frozen intro pose leaves nothing to scrub.
+      // Use the open baseline once visible scroll travel takes over.
+      if (!demo && !visited && doorsVisible && scrollOpen < 1 &&
+          opening((introTime-hold)/duration) < closedEpsilon) {
+        visited = true;
+        write("arrived", 1);
+      }
       paintDoors();
       if (!ticket) ticket = requestAnimationFrame(tick);
     } else {

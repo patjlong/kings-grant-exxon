@@ -1,10 +1,6 @@
 (() => {
-  if (!["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) return;
-  const params = new URLSearchParams(location.search);
-  if (params.get("demo") !== "1") return;
-
-  const root = document.documentElement;
-  root.setAttribute("data-kge-demo", "");
+  if (!document.documentElement.hasAttribute("data-kge-demo")) return;
+  const mount = new URL("../../", document.currentScript.src).pathname;
 
   document.addEventListener("DOMContentLoaded", () => {
     for (const anchor of document.querySelectorAll("a[href]:not([download])")) {
@@ -12,7 +8,7 @@
       // Keep same-page jumps, external URLs and protocol links as authored.
       if (!href || /^(?:#|[/\\]{2}|[a-z][a-z\d+.-]*:)/i.test(href)) continue;
       const url = new URL(href, location.href);
-      if (url.origin !== location.origin) continue;
+      if (url.origin !== location.origin || !url.pathname.startsWith(mount)) continue;
       const query = url.search.slice(1).split("&").filter(entry => {
         const key = new URLSearchParams(entry).keys().next().value;
         return entry && key !== "demo" && key !== "buttons";

@@ -10,6 +10,7 @@
   const speeds = [24, 21];
   const startPhases = [.018, .64];
   let reading = false;
+  let motionRequested = false;
 
   function createLane(lane, index) {
     const track = lane.firstElementChild;
@@ -140,24 +141,27 @@
 
   function syncMode() {
     const demo = document.documentElement.hasAttribute("data-kge-demo");
-    const motionAllowed = !reducedMotion.matches || demo;
+    const motionAllowed = !reducedMotion.matches || demo || motionRequested;
     const move = motionAllowed && !reading;
     ticker.toggleAttribute("data-moving", move);
     if (move) lanes.forEach((lane) => lane.layout());
     else lanes.forEach((lane) => lane.stop());
 
-    if (!motionAllowed && document.activeElement === button) {
-      ticker.querySelector(".home-review")?.focus({ preventScroll: true });
-    }
-    tools.hidden = !motionAllowed;
-    button.textContent = move ? "Pause and read reviews" : "Resume moving reviews";
+    tools.hidden = false;
+    button.textContent = move ? "Pause and read reviews"
+      : motionAllowed ? "Resume moving reviews"
+      : "Play moving reviews";
   }
 
   button.addEventListener("click", () => {
-    reading = !reading;
+    reading = ticker.hasAttribute("data-moving");
+    if (!reading && reducedMotion.matches) motionRequested = true;
     syncMode();
   });
-  reducedMotion.addEventListener("change", syncMode);
+  reducedMotion.addEventListener("change", () => {
+    motionRequested = false;
+    syncMode();
+  });
   new MutationObserver(syncMode).observe(document.documentElement, {
     attributes: true,
     attributeFilter: ["data-kge-demo"],
