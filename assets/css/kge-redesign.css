@@ -634,9 +634,29 @@ main :where(.section-h, .svc-included-text h2, .checklist-header h2, .plan-info 
 }
 .key-drop-steps li > :last-child, .plan-steps li > :last-child { margin-bottom: 0; }
 .key-drop-note { font-size: var(--text-small); font-weight: 650; }
-.why-text, .policy {
+.policy {
   max-inline-size: var(--measure);
   margin-inline: 0;
+}
+.why-us .why-text {
+  max-inline-size: var(--measure);
+  margin-inline: auto;
+}
+.why-us .why-text > :last-child { margin-block-end: 0; }
+@media (min-width: 56rem) {
+  .why-us .why-text {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5) clamp(1.5rem, 3vw, 3rem);
+    align-items: start;
+    max-inline-size: none;
+  }
+  .why-us .section-h {
+    grid-column: 1 / -1;
+    max-inline-size: none;
+    margin-block-end: 0;
+  }
+  .why-us .why-text > p { margin-block-end: 0; }
 }
 .why-us .container, .crew-nums .container { margin-inline: auto; }
 :where(.svc-how-often, .plan-visit) .container > :where(h2, p, .plan-visit-note) {
