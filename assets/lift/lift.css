@@ -13,7 +13,7 @@
   pointer-events: none;
 }
 
-[data-kge-lift][data-lift-ready] > [data-lift-scene] {
+[data-kge-lift][data-lift-ready="moving"] > [data-lift-scene] {
   visibility: visible;
 }
 
