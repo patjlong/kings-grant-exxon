@@ -1083,22 +1083,47 @@ main > .timeline-strip {
     border-top: var(--rule);
     padding-block-start: var(--space-2);
   }
-  .station-menu { display: block; grid-row: 1; grid-column: 2; min-inline-size: 0; }
-  .station-menu summary {
-    display: list-item;
-    min-block-size: 2.75rem;
-    padding: .55rem .75rem;
+  .station-menu { display: contents; }
+  .station-menu > summary {
+    display: grid;
+    place-items: center;
+    justify-self: end;
+    grid-row: 1;
+    grid-column: 2;
+    inline-size: 44px;
+    block-size: 44px;
+    list-style: none;
     border: 1px solid var(--color-control-rule);
     color: var(--color-heading);
-    font-size: var(--text-small);
-    font-weight: 750;
     cursor: pointer;
-    white-space: nowrap;
+  }
+  .station-menu > summary::-webkit-details-marker { display: none; }
+  .station-menu-icon {
+    position: relative;
+    inline-size: 22px;
+    block-size: 2px;
+    color: inherit;
+  }
+  .station-menu-icon::before,
+  .station-menu-icon > span,
+  .station-menu-icon::after {
+    position: absolute;
+    inset: 0;
+    border-block-start: 2px solid currentColor;
+    transition: transform 180ms ease-in-out, opacity 180ms ease-in-out;
+  }
+  .station-menu-icon::before { content: ""; transform: translateY(-6px); }
+  .station-menu-icon::after { content: ""; transform: translateY(6px); }
+  .station-menu[open] .station-menu-icon::before { transform: rotate(45deg); }
+  .station-menu[open] .station-menu-icon > span { opacity: 0; }
+  .station-menu[open] .station-menu-icon::after { transform: rotate(-45deg); }
+  @media (prefers-reduced-motion: reduce) {
+    .station-menu-icon::before,
+    .station-menu-icon > span,
+    .station-menu-icon::after { transition: none; }
   }
   .station-menu:not([open]) nav { display: none; }
-  .station-menu[open] { display: contents; }
-  .station-menu[open]::details-content { display: contents; }
-  .station-menu[open] summary { grid-row: 1; grid-column: 2; }
+  .station-menu::details-content { display: contents; }
   .station-menu nav {
     grid-column: 1 / -1;
     grid-row: 3;
