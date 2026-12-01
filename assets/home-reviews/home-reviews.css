@@ -177,6 +177,18 @@
   background: var(--color-panel);
 }
 
+.neighbor-card .review-return { display: none; }
+
+.neighbor-card:target .review-return {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  margin-block-start: var(--space-2);
+  color: var(--color-gold);
+  font-size: var(--text-small);
+  text-underline-offset: .2em;
+}
+
 @media (max-width: 34rem) {
   .home-reviews-actions {
     display: grid;
